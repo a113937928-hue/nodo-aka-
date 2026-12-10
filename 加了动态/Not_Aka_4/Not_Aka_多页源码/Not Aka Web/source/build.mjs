@@ -584,11 +584,14 @@ add({
           </div>
           <p class="meta" id="entry-demo-note">授業用です。名前やメールアドレスはテスト用の情報を入力してください。</p>
           <label>${entryFieldLabel("応募者名")}<input name="applicant" type="text" maxlength="60" autocomplete="off" placeholder="例：山田 太郎" aria-describedby="entry-demo-note" required></label>
-          <label>${entryFieldLabel("学校名")}<select name="school" required><option value="">学校を選択してください</option>
+          <label>${entryFieldLabel("学校名")}<select id="entry-school" name="school" aria-controls="entry-other-school" required><option value="">学校を選択してください</option>
             ${entrySchools.map(school => `<option>${escape(school)}</option>`).join("")}
-            <option value="other">その他（手入力）</option>
+            <option value="other">その他の学校（手入力）</option>
           </select></label>
-          <label id="entry-other-school" hidden>${entryFieldLabel("学校名（手入力）")}<input name="otherSchool" type="text" maxlength="100" autocomplete="off" disabled></label>
+          <label id="entry-other-school">${entryFieldLabel("その他の学校名")}
+            <input name="otherSchool" type="text" maxlength="100" autocomplete="off" placeholder="例：○○大学" aria-required="true" aria-errormessage="entry-school-error">
+            <span class="entry-school-error" id="entry-school-error" role="alert" hidden>学校名を入力してください。</span>
+          </label>
           <label>${entryFieldLabel("学部・学科")}<input name="faculty" type="text" maxlength="100" autocomplete="off" placeholder="例：情報理工学部 情報メディア学科" required></label>
           <label>${entryFieldLabel("学年")}<select name="year" required><option value="">学年を選択してください</option>
             ${["1年", "2年", "3年", "4年", "大学院", "その他"].map(year => `<option>${year}</option>`).join("")}

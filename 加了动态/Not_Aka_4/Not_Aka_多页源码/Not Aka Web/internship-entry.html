@@ -67,11 +67,14 @@
           </div>
           <p class="meta" id="entry-demo-note">授業用です。名前やメールアドレスはテスト用の情報を入力してください。</p>
           <label><span class="entry-field-label">応募者名<span class="entry-field-tag required">必須</span></span><input name="applicant" type="text" maxlength="60" autocomplete="off" placeholder="例：山田 太郎" aria-describedby="entry-demo-note" required></label>
-          <label><span class="entry-field-label">学校名<span class="entry-field-tag required">必須</span></span><select name="school" required><option value="">学校を選択してください</option>
+          <label><span class="entry-field-label">学校名<span class="entry-field-tag required">必須</span></span><select id="entry-school" name="school" aria-controls="entry-other-school" required><option value="">学校を選択してください</option>
             <option>東海大学</option><option>神奈川大学</option><option>関東学院大学</option>
-            <option value="other">その他（手入力）</option>
+            <option value="other">その他の学校（手入力）</option>
           </select></label>
-          <label id="entry-other-school" hidden><span class="entry-field-label">学校名（手入力）<span class="entry-field-tag required">必須</span></span><input name="otherSchool" type="text" maxlength="100" autocomplete="off" disabled></label>
+          <label id="entry-other-school"><span class="entry-field-label">その他の学校名<span class="entry-field-tag required">必須</span></span>
+            <input name="otherSchool" type="text" maxlength="100" autocomplete="off" placeholder="例：○○大学" aria-required="true" aria-errormessage="entry-school-error">
+            <span class="entry-school-error" id="entry-school-error" role="alert" hidden>学校名を入力してください。</span>
+          </label>
           <label><span class="entry-field-label">学部・学科<span class="entry-field-tag required">必須</span></span><input name="faculty" type="text" maxlength="100" autocomplete="off" placeholder="例：情報理工学部 情報メディア学科" required></label>
           <label><span class="entry-field-label">学年<span class="entry-field-tag required">必須</span></span><select name="year" required><option value="">学年を選択してください</option>
             <option>1年</option><option>2年</option><option>3年</option><option>4年</option><option>大学院</option><option>その他</option>

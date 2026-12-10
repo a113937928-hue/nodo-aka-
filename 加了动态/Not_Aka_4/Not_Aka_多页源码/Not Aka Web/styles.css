@@ -514,6 +514,8 @@ input::placeholder { color: var(--color-muted); opacity: 1; }
   font-size: var(--text-sm); font-weight: 600;
 }
 .entry-field-tag.required { border-color: var(--color-accent); color: var(--color-accent); }
+.entry-form:has(#entry-school option:not([value="other"]):checked) #entry-other-school { display: none; }
+.entry-school-error { color: var(--color-error); }
 .entry-form textarea { resize: vertical; }
 .entry-form label > .meta { font-weight: 400; }
 .entry-course-summary {
