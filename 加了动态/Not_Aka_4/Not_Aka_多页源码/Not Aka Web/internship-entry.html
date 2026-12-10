@@ -41,7 +41,7 @@
   </ol></nav>
       <div class="route-head-copy">
         <h1>エントリー</h1>
-        <p class="lead">コースを確認し、テスト用の応募者名と学年を入力します。</p>
+        <p class="lead">コースを確認し、応募者情報と連絡先を入力します。</p>
         
       </div>
     </div>
@@ -65,21 +65,33 @@
             <p class="meta" id="entry-course-location"></p>
             <a class="text-link" href="internships.html#courses">コースを変更する</a>
           </div>
-          <label><span>応募者名（テスト用・必須）</span><input name="applicant" type="text" maxlength="60" autocomplete="off" placeholder="例：山田 太郎" required></label>
-          <label><span>学年（必須）</span><select name="year" required><option value="">選択してください</option>
+          <p class="meta" id="entry-demo-note">授業用です。名前やメールアドレスはテスト用の情報を入力してください。</p>
+          <label><span class="entry-field-label">応募者名<span class="entry-field-tag required">必須</span></span><input name="applicant" type="text" maxlength="60" autocomplete="off" placeholder="例：山田 太郎" aria-describedby="entry-demo-note" required></label>
+          <label><span class="entry-field-label">学校名<span class="entry-field-tag required">必須</span></span><select name="school" required><option value="">学校を選択してください</option>
+            <option>東海大学</option><option>神奈川大学</option><option>関東学院大学</option>
+            <option value="other">その他（手入力）</option>
+          </select></label>
+          <label id="entry-other-school" hidden><span class="entry-field-label">学校名（手入力）<span class="entry-field-tag required">必須</span></span><input name="otherSchool" type="text" maxlength="100" autocomplete="off" disabled></label>
+          <label><span class="entry-field-label">学部・学科<span class="entry-field-tag required">必須</span></span><input name="faculty" type="text" maxlength="100" autocomplete="off" placeholder="例：情報理工学部 情報メディア学科" required></label>
+          <label><span class="entry-field-label">学年<span class="entry-field-tag required">必須</span></span><select name="year" required><option value="">学年を選択してください</option>
             <option>1年</option><option>2年</option><option>3年</option><option>4年</option><option>大学院</option><option>その他</option>
           </select></label>
+          <label><span class="entry-field-label">メールアドレス<span class="entry-field-tag required">必須</span></span><input name="email" type="email" maxlength="254" autocomplete="off" placeholder="student@example.com" aria-describedby="entry-demo-note" required></label>
+          <label><span class="entry-field-label">お問い合わせ内容<span class="entry-field-tag">任意</span></span><textarea name="inquiry" rows="4" maxlength="500" aria-describedby="entry-inquiry-limit"></textarea>
+            <span class="meta" id="entry-inquiry-limit">500文字以内</span>
+          </label>
           <button class="btn primary" type="submit">エントリー内容を確認する</button>
         </form>
         <noscript><p>エントリーを試すには、ブラウザーでJavaScriptを有効にしてください。</p></noscript>
         <section class="entry-state notice" id="entry-review" aria-labelledby="review-heading" hidden>
           <h2 id="review-heading" tabindex="-1">エントリー内容の確認</h2>
-          <dl class="facts "><div><dt>コース</dt><dd><span id="review-course"></span></dd></div><div><dt>開催期間</dt><dd><span id="review-dates"></span></dd></div><div><dt>応募者名</dt><dd><span id="review-applicant"></span></dd></div><div><dt>学年</dt><dd><span id="review-year"></span></dd></div></dl>
-          <div class="actions"><button class="btn primary" id="confirm-entry" type="button">エントリーを確定する</button><button class="btn secondary" id="edit-entry" type="button">入力を修正する</button></div>
+          <dl class="facts "><div><dt>コース</dt><dd><span id="review-course" data-entry-answer="course"></span></dd></div><div><dt>開催期間</dt><dd><span id="review-dates" data-entry-answer="dates"></span></dd></div><div><dt>応募者名</dt><dd><span id="review-applicant" data-entry-answer="applicant"></span></dd></div><div><dt>学校名</dt><dd><span id="review-school" data-entry-answer="school"></span></dd></div><div><dt>学部・学科</dt><dd><span id="review-faculty" data-entry-answer="faculty"></span></dd></div><div><dt>学年</dt><dd><span id="review-year" data-entry-answer="year"></span></dd></div><div><dt>メールアドレス</dt><dd><span id="review-email" data-entry-answer="email"></span></dd></div><div><dt>お問い合わせ内容</dt><dd><span id="review-inquiry" data-entry-answer="inquiry"></span></dd></div></dl>
+          <p class="meta">送信は授業用のシミュレーションです。</p>
+          <div class="actions"><button class="btn primary" id="confirm-entry" type="button">送信する</button><button class="btn secondary" id="edit-entry" type="button">入力を修正する</button></div>
         </section>
         <section class="entry-state notice" id="entry-complete" aria-labelledby="complete-heading" hidden>
           <h2 id="complete-heading" tabindex="-1">エントリー完了</h2>
-          <p id="completed-course"></p><p>授業用のエントリーを受け付けました。</p>
+          <p id="completed-course"></p><p>授業用の模擬送信が完了しました。</p>
           <a class="btn primary" href="internships.html#courses">コース一覧へ戻る</a>
         </section>
       </div>

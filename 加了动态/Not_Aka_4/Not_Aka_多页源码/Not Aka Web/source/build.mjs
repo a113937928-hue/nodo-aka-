@@ -544,17 +544,25 @@ for (const course of internshipCourses) add({
       <div><h2>申込方法</h2><p>エントリーは授業用のシミュレーションです。</p>${button(entryURL(course), "このコースにエントリーする", "primary")}</div>
       <ol class="steps">
         <li><strong>エントリーフォームを開く</strong><span>表示されたコース名と開催期間を確認します。</span></li>
-        <li><strong>テスト用の応募者名と学年を入力する</strong><span>入力後、「エントリー内容を確認する」を選びます。</span></li>
-        <li><strong>内容を確認して確定する</strong><span>「エントリー完了」が表示されたら終了です。</span></li>
+        <li><strong>学校名と連絡先などを入力する</strong><span>必須項目にテスト用の情報を入力し、「エントリー内容を確認する」を選びます。</span></li>
+        <li><strong>内容を確認して送信する</strong><span>「送信する」を選び、「エントリー完了」が表示されたら終了です。</span></li>
       </ol>
     </div></section>`
 });
+
+const entrySchools = ["東海大学", "神奈川大学", "関東学院大学"];
+const entryFieldLabel = (label, required = true) =>
+  `<span class="entry-field-label">${escape(label)}<span class="entry-field-tag${required ? " required" : ""}">${required ? "必須" : "任意"}</span></span>`;
+const entryReviewFields = [
+  ["course", "コース"], ["dates", "開催期間"], ["applicant", "応募者名"], ["school", "学校名"],
+  ["faculty", "学部・学科"], ["year", "学年"], ["email", "メールアドレス"], ["inquiry", "お問い合わせ内容"]
+];
 
 add({
   url: "internship-entry.html", area: "careers", title: "インターンシップのエントリー",
   description: "選んだインターンシップのコースに授業用のエントリーを行います。", script: "internship-entry.js",
   body: `
-    ${intro("エントリー", "コースを確認し、テスト用の応募者名と学年を入力します。", internshipCrumb("エントリー"))}
+    ${intro("エントリー", "コースを確認し、応募者情報と連絡先を入力します。", internshipCrumb("エントリー"))}
     <section class="content-section"><div class="container feature-split entry-layout">
       <div class="entry-progress"><h2>エントリーの流れ</h2>
         <ol class="entry-steps" aria-label="エントリーの進み具合" role="list"><li aria-current="step">入力</li><li>確認</li><li>完了</li></ol>
@@ -574,22 +582,33 @@ add({
             <p class="meta" id="entry-course-location"></p>
             <a class="text-link" href="${courseListURL}">コースを変更する</a>
           </div>
-          <label><span>応募者名（テスト用・必須）</span><input name="applicant" type="text" maxlength="60" autocomplete="off" placeholder="例：山田 太郎" required></label>
-          <label><span>学年（必須）</span><select name="year" required><option value="">選択してください</option>
+          <p class="meta" id="entry-demo-note">授業用です。名前やメールアドレスはテスト用の情報を入力してください。</p>
+          <label>${entryFieldLabel("応募者名")}<input name="applicant" type="text" maxlength="60" autocomplete="off" placeholder="例：山田 太郎" aria-describedby="entry-demo-note" required></label>
+          <label>${entryFieldLabel("学校名")}<select name="school" required><option value="">学校を選択してください</option>
+            ${entrySchools.map(school => `<option>${escape(school)}</option>`).join("")}
+            <option value="other">その他（手入力）</option>
+          </select></label>
+          <label id="entry-other-school" hidden>${entryFieldLabel("学校名（手入力）")}<input name="otherSchool" type="text" maxlength="100" autocomplete="off" disabled></label>
+          <label>${entryFieldLabel("学部・学科")}<input name="faculty" type="text" maxlength="100" autocomplete="off" placeholder="例：情報理工学部 情報メディア学科" required></label>
+          <label>${entryFieldLabel("学年")}<select name="year" required><option value="">学年を選択してください</option>
             ${["1年", "2年", "3年", "4年", "大学院", "その他"].map(year => `<option>${year}</option>`).join("")}
           </select></label>
+          <label>${entryFieldLabel("メールアドレス")}<input name="email" type="email" maxlength="254" autocomplete="off" placeholder="student@example.com" aria-describedby="entry-demo-note" required></label>
+          <label>${entryFieldLabel("お問い合わせ内容", false)}<textarea name="inquiry" rows="4" maxlength="500" aria-describedby="entry-inquiry-limit"></textarea>
+            <span class="meta" id="entry-inquiry-limit">500文字以内</span>
+          </label>
           <button class="btn primary" type="submit">エントリー内容を確認する</button>
         </form>
         <noscript><p>エントリーを試すには、ブラウザーでJavaScriptを有効にしてください。</p></noscript>
         <section class="entry-state notice" id="entry-review" aria-labelledby="review-heading" hidden>
           <h2 id="review-heading" tabindex="-1">エントリー内容の確認</h2>
-          ${facts([["コース", '<span id="review-course"></span>'], ["開催期間", '<span id="review-dates"></span>'],
-            ["応募者名", '<span id="review-applicant"></span>'], ["学年", '<span id="review-year"></span>']])}
-          <div class="actions"><button class="btn primary" id="confirm-entry" type="button">エントリーを確定する</button><button class="btn secondary" id="edit-entry" type="button">入力を修正する</button></div>
+          ${facts(entryReviewFields.map(([key, label]) => [label, `<span id="review-${key}" data-entry-answer="${key}"></span>`]))}
+          <p class="meta">送信は授業用のシミュレーションです。</p>
+          <div class="actions"><button class="btn primary" id="confirm-entry" type="button">送信する</button><button class="btn secondary" id="edit-entry" type="button">入力を修正する</button></div>
         </section>
         <section class="entry-state notice" id="entry-complete" aria-labelledby="complete-heading" hidden>
           <h2 id="complete-heading" tabindex="-1">エントリー完了</h2>
-          <p id="completed-course"></p><p>授業用のエントリーを受け付けました。</p>
+          <p id="completed-course"></p><p>授業用の模擬送信が完了しました。</p>
           ${button(courseListURL, "コース一覧へ戻る", "primary")}
         </section>
       </div>

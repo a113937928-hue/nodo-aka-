@@ -7,8 +7,17 @@
   if (!form || !course) return;
 
   const applicantField = form.elements.namedItem("applicant");
-  const yearField = form.elements.namedItem("year");
+  const schoolField = form.elements.namedItem("school");
+  const otherSchoolField = form.elements.namedItem("otherSchool");
+  const otherSchoolLabel = document.getElementById("entry-other-school");
+  const emailField = form.elements.namedItem("email");
+  const requiredText = [
+    [applicantField, "テスト用の応募者名を入力してください。"],
+    [otherSchoolField, "学校名を入力してください。"],
+    [form.elements.namedItem("faculty"), "学部・学科名を入力してください。"]
+  ];
   const review = document.getElementById("entry-review");
+  const reviewAnswers = [...review.querySelectorAll("[data-entry-answer]")];
   const complete = document.getElementById("entry-complete");
   const steps = [...document.querySelectorAll(".entry-steps li")];
   let reviewing = false;
@@ -18,21 +27,38 @@
     steps[index].setAttribute("aria-current", "step");
   }
 
+  function updateSchool() {
+    const custom = schoolField.value === "other";
+    otherSchoolLabel.hidden = !custom;
+    otherSchoolField.disabled = !custom;
+    otherSchoolField.required = custom;
+    if (!custom) otherSchoolField.setCustomValidity("");
+  }
+
   form.addEventListener("submit", event => {
     event.preventDefault();
 
-    const applicant = applicantField.value.trim();
-    if (!applicant) {
-      applicantField.setCustomValidity("テスト用の応募者名を入力してください。");
-      applicantField.reportValidity();
+    for (const [field, message] of requiredText) {
+      if (field.disabled || field.value.trim()) continue;
+      field.setCustomValidity(message);
+      field.reportValidity();
       return;
     }
 
+    const data = new FormData(form);
+    const value = name => String(data.get(name) ?? "").trim();
+    const answers = {
+      course: course.name,
+      dates: course.dates,
+      applicant: value("applicant"),
+      school: schoolField.value === "other" ? value("otherSchool") : value("school"),
+      faculty: value("faculty"),
+      year: value("year"),
+      email: value("email"),
+      inquiry: value("inquiry") || "未入力"
+    };
+    for (const answer of reviewAnswers) answer.textContent = answers[answer.dataset.entryAnswer];
     reviewing = true;
-    document.getElementById("review-course").textContent = course.name;
-    document.getElementById("review-dates").textContent = course.dates;
-    document.getElementById("review-applicant").textContent = applicant;
-    document.getElementById("review-year").textContent = yearField.value;
     form.hidden = true;
     review.hidden = false;
     setStep(1);
@@ -52,15 +78,23 @@
     reviewing = false;
     document.getElementById("completed-course").textContent = `${course.name} ／ ${course.dates}`;
     form.reset();
-    document.getElementById("review-applicant").textContent = "";
-    document.getElementById("review-year").textContent = "";
+    updateSchool();
+    for (const answer of reviewAnswers) answer.textContent = "";
     review.hidden = true;
     complete.hidden = false;
     setStep(2);
     document.getElementById("complete-heading").focus();
   });
 
-  applicantField.addEventListener("input", () => applicantField.setCustomValidity(""));
+  for (const [field] of requiredText) field.addEventListener("input", () => field.setCustomValidity(""));
+  emailField.addEventListener("invalid", () => {
+    if (emailField.validity.valueMissing) emailField.setCustomValidity("連絡先のメールアドレスを入力してください。");
+    else if (emailField.validity.typeMismatch) emailField.setCustomValidity("メールアドレスの形式を確認してください。");
+  });
+  emailField.addEventListener("input", () => emailField.setCustomValidity(""));
+  schoolField.addEventListener("change", updateSchool);
+  window.addEventListener("pageshow", updateSchool);
+  updateSchool();
   document.getElementById("entry-course-name").textContent = course.name;
   document.getElementById("entry-course-dates").textContent = course.dates;
   document.getElementById("entry-course-location").textContent = course.location;
