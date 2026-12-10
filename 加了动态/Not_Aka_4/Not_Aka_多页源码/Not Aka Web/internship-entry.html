@@ -51,12 +51,20 @@
         <ol class="entry-steps" aria-label="エントリーの進み具合" role="list"><li aria-current="step">入力</li><li>確認</li><li>完了</li></ol>
       </div>
       <div>
+        <section class="entry-state notice" id="entry-choose-course" aria-labelledby="choose-course-heading">
+          <h2 id="choose-course-heading">申し込むコースを選ぶ</h2>
+          <p>コース一覧から希望するコースを開いて、エントリーに進んでください。</p>
+          <a class="btn primary" href="internships.html#courses">コース一覧を見る</a>
+        </section>
         <form class="stacked-form entry-form" id="internship-entry" method="post" aria-labelledby="entry-heading" hidden>
           <h2 id="entry-heading">申込内容</h2>
-          <label><span>コース（必須）</span><select name="course" aria-describedby="entry-course-dates" required><option value="">選択してください</option>
-            <option value="web-ui">Web・UIの実務体験</option><option value="craft">楽器製造・調整の仕事体験</option><option value="planning">楽器の商品企画</option><option value="ec-content">EC商品ページ制作</option><option value="quality">音と品質検査の実務体験</option><option value="showroom">ショールーム接客の実務体験</option>
-          </select></label>
-          <p class="meta" id="entry-course-dates" role="status"></p>
+          <div class="entry-course-summary">
+            <p class="meta">選択したコース</p>
+            <h3 id="entry-course-name"></h3>
+            <p id="entry-course-dates"></p>
+            <p class="meta" id="entry-course-location"></p>
+            <a class="text-link" href="internships.html#courses">コースを変更する</a>
+          </div>
           <label><span>応募者名（テスト用・必須）</span><input name="applicant" type="text" maxlength="60" autocomplete="off" placeholder="例：山田 太郎" required></label>
           <label><span>学年（必須）</span><select name="year" required><option value="">選択してください</option>
             <option>1年</option><option>2年</option><option>3年</option><option>4年</option><option>大学院</option><option>その他</option>
@@ -72,7 +80,7 @@
         <section class="entry-state notice" id="entry-complete" aria-labelledby="complete-heading" hidden>
           <h2 id="complete-heading" tabindex="-1">エントリー完了</h2>
           <p id="completed-course"></p><p>授業用のエントリーを受け付けました。</p>
-          <a class="btn primary" href="internships.html">コース一覧へ戻る</a>
+          <a class="btn primary" href="internships.html#courses">コース一覧へ戻る</a>
         </section>
       </div>
     </div></section></main>

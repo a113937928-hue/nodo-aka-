@@ -455,6 +455,7 @@ const courseURL = course => `internship-${course.id}.html`;
 const entryURL = course => `internship-entry.html?course=${course.id}`;
 const internshipCrumb = name => [["採用情報", "careers.html"], ["インターンシップ", "internships.html"], [name]];
 const courseDuration = course => course.days === 1 ? "1日" : `${course.days}日間`;
+const courseListURL = "internships.html#courses";
 
 function courseDates({start, end}) {
   const dates = [[start, dateLabel(start)]];
@@ -469,18 +470,22 @@ const scheduleMarkup = course => courseDates(course).map(([date, label]) => `<ti
 const scheduleText = course => courseDates(course).map(([, label]) => label).join("〜");
 const courseMonth = course => String(Number(course.start.slice(5, 7)));
 const courseLength = course => course.days === 1 ? "day" : course.days >= 5 ? "week" : "short";
+const offeredLengths = new Set(internshipCourses.map(courseLength));
+const lengthOptions = [["day", "1日"], ["short", "2〜4日"], ["week", "5日以上"]].filter(([value]) => offeredLengths.has(value));
 
 add({
-  url: "internships.html", area: "careers", title: "インターンシップ", description: "インターンシップのコース、開催日程、参加方法。", script: "internship-filters.js",
+  url: "internships.html", area: "careers", title: "インターンシップ", description: "インターンシップのコース、開催日程、参加方法。", script: "internship-list.js",
   body: `
-    ${intro("インターンシップ", "体験できる仕事、開催期間、日数からコースを選べます。", careerCrumb("インターンシップ"))}
-    <section class="section course-list" aria-labelledby="courses-title"><div class="container">
+    ${intro("インターンシップ", "体験したい仕事からコースを選び、開催日程と申込方法を確認できます。", careerCrumb("インターンシップ"))}
+    <section class="section course-list" id="courses" aria-labelledby="courses-title"><div class="container">
       <div class="section-head"><h2 id="courses-title">開催コース</h2><p>対象は大学・大学院・専門学校などに在学中の方です。</p></div>
       <form class="course-filters filter-fields" id="internship-filters" aria-label="開催コースの絞り込み" hidden>
         <label><span>開催月</span><select name="month"><option value="">すべて</option>
           ${[...new Set(internshipCourses.map(courseMonth))].sort((a, b) => Number(a) - Number(b)).map(month => `<option value="${month}">${month}月</option>`).join("")}
         </select></label>
-        <label><span>日数</span><select name="duration"><option value="">すべて</option><option value="day">1日</option><option value="short">2〜4日</option><option value="week">5日以上</option></select></label>
+        <label><span>日数</span><select name="duration"><option value="">すべて</option>
+          ${lengthOptions.map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}
+        </select></label>
         <label><span>体験形式</span><select name="format"><option value="">すべて</option>
           ${[...new Set(internshipCourses.map(course => course.format))].map(format => `<option>${escape(format)}</option>`).join("")}
         </select></label>
@@ -505,7 +510,7 @@ add({
       ${questions([
         ["楽器を演奏したことがなくても参加できますか？", "参加できます。演奏経験は参加条件に含まれていません。専攻を問わず、大学・大学院・専門学校などに在学中の方が対象です。"],
         ["持ち物や準備することはどこにありますか？", "コースの詳細にある「参加前の準備」で、事前課題や持ち物を確認できます。"],
-        ["エントリーの内容はどこで確認できますか？", "フォームの確認画面にコース、開催期間、テスト用の応募者名、学年が表示されます。確定前に入力画面へ戻って修正できます。"]
+        ["申し込むコースはどう選びますか？", "コースの詳細からエントリーへ進むと、そのコースが申込画面に表示されます。別のコースにする場合は一覧から選び直せます。"]
       ])}
     </div></section>`
 });
@@ -514,11 +519,12 @@ for (const course of internshipCourses) add({
   url: courseURL(course), area: "careers", title: course.name, description: course.summary,
   body: `
     ${intro(course.name, course.summary, internshipCrumb(course.name),
-      button("#how-to-apply", "申込方法を見る", "primary") + button("internships.html", "コース一覧へ"))}
+      button("#how-to-apply", "申込方法を見る", "primary") + button(courseListURL, "コース一覧へ"))}
     <section class="section" aria-labelledby="course-schedule"><div class="container feature-split">
       <div><h2 id="course-schedule">開催日程・対象</h2>${demo}</div>
       ${facts([
         ["開催期間", scheduleMarkup(course)], ["日数・時間", `${courseDuration(course)} ／ ${escape(course.time)}`],
+        ...(course.attendance ? [["参加方法", escape(course.attendance)]] : []),
         ["会場", escape(course.location)], ["体験形式", escape(course.format)],
         ["参加対象", "大学・大学院・専門学校などに在学中の方（専攻不問）"]
       ])}
@@ -554,12 +560,20 @@ add({
         <ol class="entry-steps" aria-label="エントリーの進み具合" role="list"><li aria-current="step">入力</li><li>確認</li><li>完了</li></ol>
       </div>
       <div>
+        <section class="entry-state notice" id="entry-choose-course" aria-labelledby="choose-course-heading">
+          <h2 id="choose-course-heading">申し込むコースを選ぶ</h2>
+          <p>コース一覧から希望するコースを開いて、エントリーに進んでください。</p>
+          ${button(courseListURL, "コース一覧を見る", "primary")}
+        </section>
         <form class="stacked-form entry-form" id="internship-entry" method="post" aria-labelledby="entry-heading" hidden>
           <h2 id="entry-heading">申込内容</h2>
-          <label><span>コース（必須）</span><select name="course" aria-describedby="entry-course-dates" required><option value="">選択してください</option>
-            ${internshipCourses.map(course => `<option value="${course.id}">${escape(course.name)}</option>`).join("")}
-          </select></label>
-          <p class="meta" id="entry-course-dates" role="status"></p>
+          <div class="entry-course-summary">
+            <p class="meta">選択したコース</p>
+            <h3 id="entry-course-name"></h3>
+            <p id="entry-course-dates"></p>
+            <p class="meta" id="entry-course-location"></p>
+            <a class="text-link" href="${courseListURL}">コースを変更する</a>
+          </div>
           <label><span>応募者名（テスト用・必須）</span><input name="applicant" type="text" maxlength="60" autocomplete="off" placeholder="例：山田 太郎" required></label>
           <label><span>学年（必須）</span><select name="year" required><option value="">選択してください</option>
             ${["1年", "2年", "3年", "4年", "大学院", "その他"].map(year => `<option>${year}</option>`).join("")}
@@ -576,7 +590,7 @@ add({
         <section class="entry-state notice" id="entry-complete" aria-labelledby="complete-heading" hidden>
           <h2 id="complete-heading" tabindex="-1">エントリー完了</h2>
           <p id="completed-course"></p><p>授業用のエントリーを受け付けました。</p>
-          ${button("internships.html", "コース一覧へ戻る", "primary")}
+          ${button(courseListURL, "コース一覧へ戻る", "primary")}
         </section>
       </div>
     </div></section>`

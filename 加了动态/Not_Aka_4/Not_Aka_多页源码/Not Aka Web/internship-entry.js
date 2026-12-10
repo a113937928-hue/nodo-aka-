@@ -2,32 +2,24 @@
   "use strict";
 
   const form = document.getElementById("internship-entry");
-  const courses = new Map((window.nodoShop?.entryCourses || []).map(course => [course.id, course]));
-  if (!form || !courses.size) return;
+  const selected = new URLSearchParams(location.search).get("course");
+  const course = window.nodoShop?.entryCourses?.find(item => item.id === selected);
+  if (!form || !course) return;
 
-  const courseField = form.elements.namedItem("course");
   const applicantField = form.elements.namedItem("applicant");
   const yearField = form.elements.namedItem("year");
-  const courseDates = document.getElementById("entry-course-dates");
   const review = document.getElementById("entry-review");
   const complete = document.getElementById("entry-complete");
   const steps = [...document.querySelectorAll(".entry-steps li")];
-  let draft = null;
+  let reviewing = false;
 
   function setStep(index) {
     document.querySelector(".entry-steps [aria-current]").removeAttribute("aria-current");
     steps[index].setAttribute("aria-current", "step");
   }
 
-  function updateCourseDates() {
-    const course = courses.get(courseField.value);
-    courseDates.textContent = course ? `${course.dates} ／ ${course.location}` : "";
-  }
-
   form.addEventListener("submit", event => {
     event.preventDefault();
-    const course = courses.get(courseField.value);
-    if (!course) return;
 
     const applicant = applicantField.value.trim();
     if (!applicant) {
@@ -36,7 +28,7 @@
       return;
     }
 
-    draft = course;
+    reviewing = true;
     document.getElementById("review-course").textContent = course.name;
     document.getElementById("review-dates").textContent = course.dates;
     document.getElementById("review-applicant").textContent = applicant;
@@ -48,7 +40,7 @@
   });
 
   document.getElementById("edit-entry").addEventListener("click", () => {
-    draft = null;
+    reviewing = false;
     review.hidden = true;
     form.hidden = false;
     setStep(0);
@@ -56,9 +48,9 @@
   });
 
   document.getElementById("confirm-entry").addEventListener("click", () => {
-    if (!draft) return;
-    document.getElementById("completed-course").textContent = `${draft.name} ／ ${draft.dates}`;
-    draft = null;
+    if (!reviewing) return;
+    reviewing = false;
+    document.getElementById("completed-course").textContent = `${course.name} ／ ${course.dates}`;
     form.reset();
     document.getElementById("review-applicant").textContent = "";
     document.getElementById("review-year").textContent = "";
@@ -69,9 +61,9 @@
   });
 
   applicantField.addEventListener("input", () => applicantField.setCustomValidity(""));
-  courseField.addEventListener("change", updateCourseDates);
-  const selected = new URLSearchParams(location.search).get("course");
-  if (courses.has(selected)) courseField.value = selected;
-  updateCourseDates();
+  document.getElementById("entry-course-name").textContent = course.name;
+  document.getElementById("entry-course-dates").textContent = course.dates;
+  document.getElementById("entry-course-location").textContent = course.location;
+  document.getElementById("entry-choose-course").hidden = true;
   form.hidden = false;
 })();

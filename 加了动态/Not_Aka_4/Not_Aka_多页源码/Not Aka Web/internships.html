@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="shop-data.js" defer></script>
   <script src="app.js" defer></script>
-  <script src="internship-filters.js" defer></script>
+  <script src="internship-list.js" defer></script>
 </head>
 <body class="" data-page="internships.html">
   <a class="skip-link" href="#main">本文へ移動</a>
@@ -41,18 +41,20 @@
   </ol></nav>
       <div class="route-head-copy">
         <h1>インターンシップ</h1>
-        <p class="lead">体験できる仕事、開催期間、日数からコースを選べます。</p>
+        <p class="lead">体験したい仕事からコースを選び、開催日程と申込方法を確認できます。</p>
         
       </div>
     </div>
   </header>
-    <section class="section course-list" aria-labelledby="courses-title"><div class="container">
+    <section class="section course-list" id="courses" aria-labelledby="courses-title"><div class="container">
       <div class="section-head"><h2 id="courses-title">開催コース</h2><p>対象は大学・大学院・専門学校などに在学中の方です。</p></div>
       <form class="course-filters filter-fields" id="internship-filters" aria-label="開催コースの絞り込み" hidden>
         <label><span>開催月</span><select name="month"><option value="">すべて</option>
           <option value="1">1月</option><option value="11">11月</option><option value="12">12月</option>
         </select></label>
-        <label><span>日数</span><select name="duration"><option value="">すべて</option><option value="day">1日</option><option value="short">2〜4日</option><option value="week">5日以上</option></select></label>
+        <label><span>日数</span><select name="duration"><option value="">すべて</option>
+          <option value="short">2〜4日</option><option value="week">5日以上</option>
+        </select></label>
         <label><span>体験形式</span><select name="format"><option value="">すべて</option>
           <option>実務体験</option><option>見学・実習</option><option>グループ演習</option>
         </select></label>
@@ -63,17 +65,17 @@
         <div data-internship-course="web-ui" data-month="12" data-duration="week" data-format="実務体験">
           <h3>Web・UIの実務体験</h3>
           <p>社員と一緒に楽器サイトを評価し、商品検索や比較画面の改善案を考えます。</p>
-          <dl class="facts "><div><dt>開催期間</dt><dd><time datetime="2026-12-21">2026年12月21日</time>〜<time datetime="2026-12-25">25日</time></dd></div><div><dt>日数</dt><dd>5日間</dd></div><div><dt>体験形式</dt><dd>実務体験</dd></div><div><dt>会場</dt><dd>秦野工場（神奈川県秦野市）</dd></div></dl>
+          <dl class="facts "><div><dt>開催期間</dt><dd><time datetime="2026-12-21">2026年12月21日</time>〜<time datetime="2026-12-27">27日</time></dd></div><div><dt>日数</dt><dd>7日間</dd></div><div><dt>体験形式</dt><dd>実務体験</dd></div><div><dt>会場</dt><dd>秦野工場（神奈川県秦野市）</dd></div></dl>
           <a class="btn secondary" href="internship-web-ui.html" aria-label="Web・UIの実務体験の内容・日程を見る">内容・日程を見る</a>
-        </div><div data-internship-course="craft" data-month="12" data-duration="day" data-format="見学・実習">
+        </div><div data-internship-course="craft" data-month="12" data-duration="week" data-format="見学・実習">
           <h3>楽器製造・調整の仕事体験</h3>
           <p>製造ラインを見学し、スタッフとともに楽器の点検や調整を体験します。</p>
-          <dl class="facts "><div><dt>開催期間</dt><dd><time datetime="2026-12-22">2026年12月22日</time></dd></div><div><dt>日数</dt><dd>1日</dd></div><div><dt>体験形式</dt><dd>見学・実習</dd></div><div><dt>会場</dt><dd>秦野工場（神奈川県秦野市）</dd></div></dl>
+          <dl class="facts "><div><dt>開催期間</dt><dd><time datetime="2026-12-14">2026年12月14日</time>〜<time datetime="2026-12-20">20日</time></dd></div><div><dt>日数</dt><dd>7日間</dd></div><div><dt>体験形式</dt><dd>見学・実習</dd></div><div><dt>会場</dt><dd>秦野工場（神奈川県秦野市）</dd></div></dl>
           <a class="btn secondary" href="internship-craft.html" aria-label="楽器製造・調整の仕事体験の内容・日程を見る">内容・日程を見る</a>
         </div><div data-internship-course="planning" data-month="1" data-duration="week" data-format="グループ演習">
           <h3>楽器の商品企画</h3>
           <p>練習用の課題をもとに、楽器のアイデアをチームで企画します。</p>
-          <dl class="facts "><div><dt>開催期間</dt><dd><time datetime="2027-01-18">2027年1月18日</time>〜<time datetime="2027-01-22">22日</time></dd></div><div><dt>日数</dt><dd>5日間</dd></div><div><dt>体験形式</dt><dd>グループ演習</dd></div><div><dt>会場</dt><dd>平塚工場（神奈川県平塚市）</dd></div></dl>
+          <dl class="facts "><div><dt>開催期間</dt><dd><time datetime="2027-01-18">2027年1月18日</time>〜<time datetime="2027-01-24">24日</time></dd></div><div><dt>日数</dt><dd>7日間</dd></div><div><dt>体験形式</dt><dd>グループ演習</dd></div><div><dt>会場</dt><dd>平塚工場（神奈川県平塚市）</dd></div></dl>
           <a class="btn secondary" href="internship-planning.html" aria-label="楽器の商品企画の内容・日程を見る">内容・日程を見る</a>
         </div><div data-internship-course="ec-content" data-month="12" data-duration="short" data-format="実務体験">
           <h3>EC商品ページ制作</h3>
@@ -97,7 +99,7 @@
     </div></section>
     <section class="section showcase"><div class="container feature-split">
       <h2>参加前によくある質問</h2>
-      <div class="recruit-questions"><details><summary>楽器を演奏したことがなくても参加できますか？</summary><p>参加できます。演奏経験は参加条件に含まれていません。専攻を問わず、大学・大学院・専門学校などに在学中の方が対象です。</p></details><details><summary>持ち物や準備することはどこにありますか？</summary><p>コースの詳細にある「参加前の準備」で、事前課題や持ち物を確認できます。</p></details><details><summary>エントリーの内容はどこで確認できますか？</summary><p>フォームの確認画面にコース、開催期間、テスト用の応募者名、学年が表示されます。確定前に入力画面へ戻って修正できます。</p></details></div>
+      <div class="recruit-questions"><details><summary>楽器を演奏したことがなくても参加できますか？</summary><p>参加できます。演奏経験は参加条件に含まれていません。専攻を問わず、大学・大学院・専門学校などに在学中の方が対象です。</p></details><details><summary>持ち物や準備することはどこにありますか？</summary><p>コースの詳細にある「参加前の準備」で、事前課題や持ち物を確認できます。</p></details><details><summary>申し込むコースはどう選びますか？</summary><p>コースの詳細からエントリーへ進むと、そのコースが申込画面に表示されます。別のコースにする場合は一覧から選び直せます。</p></details></div>
     </div></section></main>
   <footer class="site-footer"><div class="container footer-grid">
     <div>
