@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="製品の取り扱い、卸売、修理・保守の提携についての法人相談窓口。">
+  <meta name="theme-color" content="#0e0c10">
+  <title>法人窓口｜Not　Aka</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="shop-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="" data-page="business.html">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html" aria-label="Not　Aka ホーム">
+        <img src="assets/mark.svg" width="31" height="31" alt=""><span class="wordmark-name" lang="en">Not　Aka</span>
+      </a>
+      <nav class="desktop-nav" aria-label="メインメニュー"><a href="instruments.html">楽器を探す</a><a href="stores.html">購入方法・販売店</a><a href="repair.html">修理</a><a href="company.html" aria-current="location">会社概要</a><a href="careers.html">採用情報</a></nav>
+      <div class="header-actions">
+        <a class="cart-link" href="cart.html">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l1.5 12h-17L5 8Z M9 9V6a3 3 0 1 1 6 0v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          カート <span data-cart-count class="num">0</span>
+        </a>
+        <details class="mobile-menu">
+          <summary>メニュー</summary>
+          <nav aria-label="モバイルメニュー"><a href="instruments.html">楽器を探す</a><a href="stores.html">購入方法・販売店</a><a href="repair.html">修理</a><a href="company.html" aria-current="location">会社概要</a><a href="careers.html">採用情報</a><a href="business.html">法人のお問い合わせ</a></nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="route-head route-enter">
+    <div class="container">
+      <nav class="bread" aria-label="現在の位置"><ol>
+    <li><a href="index.html">ホーム</a></li>
+    <li><a href="company.html">会社概要</a></li><li aria-current="page">法人窓口</li>
+  </ol></nav>
+      <div class="route-head-copy">
+        <h1>法人窓口</h1>
+        <p class="lead">製品の取り扱い、卸売、修理・保守の提携についてご相談いただけます。</p>
+        <div class="actions"><a class="btn secondary" href="company.html">会社概要へ</a><a class="btn secondary" href="company.html#locations">本社・工場を見る</a></div>
+      </div>
+    </div>
+  </header>
+    <section class="section"><div class="container memo-layout">
+    <div><h2>相談内容</h2><p>ここで内容を確認し、控えを端末に保存できます。</p></div>
+    <div>
+      <form class="stacked-form" data-memo="business" data-js hidden>
+        <label><span>ご相談の種類（必須）</span><select name="topic" required><option value="">選択してください</option>
+          <option>製品の取り扱い</option><option>卸売・販売店契約</option><option>修理・保守の提携</option><option>その他の取引</option></select></label>
+        <label><span>取引のご相談内容（任意）</span><textarea name="message" rows="5" maxlength="250" aria-describedby="memo-hint"></textarea></label>
+        <p class="meta" id="memo-hint">個人情報は入力せず、デモ用の内容を記入してください。</p>
+        <button class="btn primary" type="submit">相談内容を確認する</button>
+      </form>
+      <noscript><p>控えを作成するには、ブラウザーでJavaScriptを有効にします。</p></noscript>
+      <div id="memo-review" class="notice" hidden></div>
+      <p class="feedback" id="memo-status" role="status"></p>
+    </div>
+  </div></section></main>
+  <footer class="site-footer"><div class="container footer-grid">
+    <div>
+      <a class="footer-wordmark" href="index.html" lang="en">Not　Aka</a>
+      <p class="meta">授業用の架空サイトです。商品画像や価格、採用情報はサンプルです。</p>
+    </div>
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="instruments.html">楽器一覧</a><a href="instruments.html?new=1">新製品</a>
+      <a href="stores.html">購入方法・販売店</a><a href="repair.html">修理・メンテナンス</a>
+      <a href="company.html">会社概要</a><a href="business.html">法人窓口</a>
+      <a href="graduate.html">新卒採用</a><a href="mid-career.html">中途採用</a>
+    </nav>
+  </div></footer>
+</body>
+</html>

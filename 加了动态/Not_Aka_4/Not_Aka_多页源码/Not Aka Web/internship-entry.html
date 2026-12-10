@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="選んだインターンシップのコースに授業用のエントリーを行います。">
+  <meta name="theme-color" content="#0e0c10">
+  <title>インターンシップのエントリー｜Not　Aka</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="shop-data.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="internship-entry.js" defer></script>
+</head>
+<body class="" data-page="internship-entry.html">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html" aria-label="Not　Aka ホーム">
+        <img src="assets/mark.svg" width="31" height="31" alt=""><span class="wordmark-name" lang="en">Not　Aka</span>
+      </a>
+      <nav class="desktop-nav" aria-label="メインメニュー"><a href="instruments.html">楽器を探す</a><a href="stores.html">購入方法・販売店</a><a href="repair.html">修理</a><a href="company.html">会社概要</a><a href="careers.html" aria-current="location">採用情報</a></nav>
+      <div class="header-actions">
+        <a class="cart-link" href="cart.html">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l1.5 12h-17L5 8Z M9 9V6a3 3 0 1 1 6 0v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          カート <span data-cart-count class="num">0</span>
+        </a>
+        <details class="mobile-menu">
+          <summary>メニュー</summary>
+          <nav aria-label="モバイルメニュー"><a href="instruments.html">楽器を探す</a><a href="stores.html">購入方法・販売店</a><a href="repair.html">修理</a><a href="company.html">会社概要</a><a href="careers.html" aria-current="location">採用情報</a><a href="business.html">法人のお問い合わせ</a></nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="route-head route-enter">
+    <div class="container">
+      <nav class="bread" aria-label="現在の位置"><ol>
+    <li><a href="index.html">ホーム</a></li>
+    <li><a href="careers.html">採用情報</a></li><li><a href="internships.html">インターンシップ</a></li><li aria-current="page">エントリー</li>
+  </ol></nav>
+      <div class="route-head-copy">
+        <h1>エントリー</h1>
+        <p class="lead">コースを確認し、テスト用の応募者名と学年を入力します。</p>
+        
+      </div>
+    </div>
+  </header>
+    <section class="content-section"><div class="container feature-split entry-layout">
+      <div class="entry-progress"><h2>エントリーの流れ</h2>
+        <ol class="entry-steps" aria-label="エントリーの進み具合" role="list"><li aria-current="step">入力</li><li>確認</li><li>完了</li></ol>
+      </div>
+      <div>
+        <form class="stacked-form entry-form" id="internship-entry" method="post" aria-labelledby="entry-heading" hidden>
+          <h2 id="entry-heading">申込内容</h2>
+          <label><span>コース（必須）</span><select name="course" aria-describedby="entry-course-dates" required><option value="">選択してください</option>
+            <option value="web-ui">Web・UIの実務体験</option><option value="craft">楽器製造・調整の仕事体験</option><option value="planning">楽器の商品企画</option><option value="ec-content">EC商品ページ制作</option><option value="quality">音と品質検査の実務体験</option><option value="showroom">ショールーム接客の実務体験</option>
+          </select></label>
+          <p class="meta" id="entry-course-dates" role="status"></p>
+          <label><span>応募者名（テスト用・必須）</span><input name="applicant" type="text" maxlength="60" autocomplete="off" placeholder="例：山田 太郎" required></label>
+          <label><span>学年（必須）</span><select name="year" required><option value="">選択してください</option>
+            <option>1年</option><option>2年</option><option>3年</option><option>4年</option><option>大学院</option><option>その他</option>
+          </select></label>
+          <button class="btn primary" type="submit">エントリー内容を確認する</button>
+        </form>
+        <noscript><p>エントリーを試すには、ブラウザーでJavaScriptを有効にしてください。</p></noscript>
+        <section class="entry-state notice" id="entry-review" aria-labelledby="review-heading" hidden>
+          <h2 id="review-heading" tabindex="-1">エントリー内容の確認</h2>
+          <dl class="facts "><div><dt>コース</dt><dd><span id="review-course"></span></dd></div><div><dt>開催期間</dt><dd><span id="review-dates"></span></dd></div><div><dt>応募者名</dt><dd><span id="review-applicant"></span></dd></div><div><dt>学年</dt><dd><span id="review-year"></span></dd></div></dl>
+          <div class="actions"><button class="btn primary" id="confirm-entry" type="button">エントリーを確定する</button><button class="btn secondary" id="edit-entry" type="button">入力を修正する</button></div>
+        </section>
+        <section class="entry-state notice" id="entry-complete" aria-labelledby="complete-heading" hidden>
+          <h2 id="complete-heading" tabindex="-1">エントリー完了</h2>
+          <p id="completed-course"></p><p>授業用のエントリーを受け付けました。</p>
+          <a class="btn primary" href="internships.html">コース一覧へ戻る</a>
+        </section>
+      </div>
+    </div></section></main>
+  <footer class="site-footer"><div class="container footer-grid">
+    <div>
+      <a class="footer-wordmark" href="index.html" lang="en">Not　Aka</a>
+      <p class="meta">授業用の架空サイトです。商品画像や価格、採用情報はサンプルです。</p>
+    </div>
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="instruments.html">楽器一覧</a><a href="instruments.html?new=1">新製品</a>
+      <a href="stores.html">購入方法・販売店</a><a href="repair.html">修理・メンテナンス</a>
+      <a href="company.html">会社概要</a><a href="business.html">法人窓口</a>
+      <a href="graduate.html">新卒採用</a><a href="mid-career.html">中途採用</a>
+    </nav>
+  </div></footer>
+</body>
+</html>

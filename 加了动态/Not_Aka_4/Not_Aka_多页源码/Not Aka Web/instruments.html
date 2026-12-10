@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Not　Akaの楽器一覧。種類、名前、用途、新製品で絞り、モデルを比較できます。">
+  <meta name="theme-color" content="#0e0c10">
+  <title>楽器一覧｜Not　Aka</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="shop-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="" data-page="instruments.html">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html" aria-label="Not　Aka ホーム">
+        <img src="assets/mark.svg" width="31" height="31" alt=""><span class="wordmark-name" lang="en">Not　Aka</span>
+      </a>
+      <nav class="desktop-nav" aria-label="メインメニュー"><a href="instruments.html" aria-current="page">楽器を探す</a><a href="stores.html">購入方法・販売店</a><a href="repair.html">修理</a><a href="company.html">会社概要</a><a href="careers.html">採用情報</a></nav>
+      <div class="header-actions">
+        <a class="cart-link" href="cart.html">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l1.5 12h-17L5 8Z M9 9V6a3 3 0 1 1 6 0v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          カート <span data-cart-count class="num">0</span>
+        </a>
+        <details class="mobile-menu">
+          <summary>メニュー</summary>
+          <nav aria-label="モバイルメニュー"><a href="instruments.html" aria-current="page">楽器を探す</a><a href="stores.html">購入方法・販売店</a><a href="repair.html">修理</a><a href="company.html">会社概要</a><a href="careers.html">採用情報</a><a href="business.html">法人のお問い合わせ</a></nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="route-head route-enter">
+    <div class="container">
+      <nav class="bread" aria-label="現在の位置"><ol>
+    <li><a href="index.html">ホーム</a></li>
+    <li aria-current="page">楽器一覧</li>
+  </ol></nav>
+      <div class="route-head-copy">
+        <h1>楽器を探す</h1>
+        <p class="lead">種類・楽器名・用途で探せます。</p>
+        
+      </div>
+    </div>
+  </header>
+    <section class="catalog-section" aria-labelledby="catalog-title">
+      <div class="container">
+        <h2 id="catalog-title" class="visually-hidden">商品一覧</h2>
+        <form class="catalog-controls" id="catalog-controls" aria-label="楽器の絞り込み" data-js hidden>
+          <div class="filters" role="group" aria-label="楽器の種類">
+            <button type="button" data-family-filter="all" aria-pressed="true">すべて</button>
+            <button type="button" data-family-filter="guitar" aria-pressed="false">ギター・ベース</button><button type="button" data-family-filter="strings" aria-pressed="false">弦楽器</button><button type="button" data-family-filter="wind" aria-pressed="false">管楽器</button><button type="button" data-family-filter="keys" aria-pressed="false">鍵盤楽器</button><button type="button" data-family-filter="percussion" aria-pressed="false">打楽器</button>
+          </div>
+          <div class="filter-fields">
+            <label><span>楽器名・用途</span><input type="search" id="instrument-search" placeholder="例：鍵盤ハーモニカ" autocomplete="off"></label>
+            <div class="filter-options">
+              <label><span>並び順</span><select id="catalog-sort"><option value="default">掲載順</option><option value="low">価格が低い順</option><option value="new">発売日が新しい順</option></select></label>
+              <label class="check-label"><input type="checkbox" id="new-only">新製品のみ</label>
+            </div>
+          </div>
+        </form>
+        <div class="result-tools">
+          <p id="result-count" role="status">14件の楽器</p><p class="meta">商品情報・価格・在庫は授業用のサンプルです。</p>
+        </div>
+        <div class="compare-tools" data-compare-tools hidden>
+          <div class="actions"><button type="button" class="btn primary compact" data-open-compare disabled>比較する（0 / 2）</button>
+          <button type="button" class="quiet" data-clear-compare>選択を解除</button></div>
+          <p class="meta compare-note" id="compare-note" role="status"></p>
+        </div>
+        <div class="product-grid" id="product-grid"><article class="product-card" data-product-card="kasane">
+    <a class="product-link" href="product-kasane.html">
+      <div class="product-plate">
+        <img src="assets/kasane.webp" alt="飴色の木目が見えるアコースティックギター" width="624" height="630" loading="lazy">
+        <span class="plate-note">新製品</span>
+      </div>
+      <div class="product-name"><h3>カサネ A-01</h3><span class="detail-cue">詳細を見る</span></div>
+    </a>
+    <p class="meta product-kind">アコースティックギター</p>
+    <div class="price-line"><strong class="price num">88,000円</strong><span class="stock available">在庫あり</span></div>
+    <button class="quiet compare-toggle" type="button" data-select-compare="kasane" aria-pressed="false" aria-label="カサネ A-01 を比較に選ぶ" data-js hidden>比較に選ぶ</button>
+  </article><article class="product-card" data-product-card="en">
+    <a class="product-link" href="product-en.html">
+      <div class="product-plate">
+        <img src="assets/en.webp" alt="アイボリーのピックガードを備えた深紅のエレキギター" width="624" height="630" loading="lazy">
+        <span class="plate-note">新製品</span>
+      </div>
+      <div class="product-name"><h3>エン E-02</h3><span class="detail-cue">詳細を見る</span></div>
+    </a>
+    <p class="meta product-kind">エレキギター</p>
+    <div class="price-line"><strong class="price num">112,000円</strong><span class="stock available">在庫あり</span></div>
+    <button class="quiet compare-toggle" type="button" data-select-compare="en" aria-pressed="false" aria-label="エン E-02 を比較に選ぶ" data-js hidden>比較に選ぶ</button>
+  </article><article class="product-card" data-product-card="shirabe">
+    <a class="product-link" href="product-shirabe.html">
+      <div class="product-plate">
+        <img src="assets/shirabe.webp" alt="杉の表板とロゼッタがあるクラシックギター" width="624" height="630" loading="lazy">
+        
+      </div>
+      <div class="product-name"><h3>シラベ C-05</h3><span class="detail-cue">詳細を見る</span></div>
+    </a>
+    <p class="meta product-kind">クラシックギター</p>
+    <div class="price-line"><strong class="price num">72,000円</strong><span class="stock available">在庫あり</span></div>
+    <button class="quiet compare-toggle" type="button" data-select-compare="shirabe" aria-pressed="false" aria-label="シラベ C-05 を比較に選ぶ" data-js hidden>比較に選ぶ</button>
+  </article><article class="product-card" data-product-card="yoi">
+    <a class="product-link" href="product-yoi.html">
+      <div class="product-plate">
+        <img src="assets/yoi.webp" alt="深い青緑の4弦エレキベース" width="624" height="630" loading="lazy">
+        
+      </div>
+      <div class="product-name"><h3>ヨイ B-07</h3><span class="detail-cue">詳細を見る</span></div>
+    </a>
+    <p class="meta product-kind">エレキベース</p>
+    <div class="price-line"><strong class="price num">96,000円</strong><span class="stock available">在庫あり</span></div>
+    <button class="quiet compare-toggle" type="button" data-select-compare="yoi" aria-pressed="false" aria-label="ヨイ B-07 を比較に選ぶ" data-js hidden>比較に選ぶ</button>
+  </article><article class="product-card" data-product-card="tsugi">
+    <a class="product-link" href="product-tsugi.html">
+      <div class="product-plate">
+        <img src="assets/tsugi.webp" alt="琥珀色のバイオリンと弓" width="624" height="630" loading="lazy">
+        
+      </div>
+      <div class="product-name"><h3>ツギ V-03</h3><span class="detail-cue">詳細を見る</span></div>
+    </a>
+    <p class="meta product-kind">バイオリン</p>
+    <div class="price-line"><strong class="price num">68,000円</strong><span class="stock available">在庫あり</span></div>
+    <button class="quiet compare-toggle" type="button" data-select-compare="tsugi" aria-pressed="false" aria-label="ツギ V-03 を比較に選ぶ" data-js hidden>比較に選ぶ</button>
+  </article><article class="product-card" data-product-card="raku">
+    <a class="product-link" href="product-raku.html">
+      <div class="product-plate">
+        <img src="assets/raku.webp" alt="暗い布の上に置いた琥珀色のチェロと弓" width="624" height="630" loading="lazy">
+        
+      </div>
+      <div class="product-name"><h3>ラク VC-08</h3><span class="detail-cue">詳細を見る</span></div>
+    </a>
+    <p class="meta product-kind">チェロ</p>
+    <div class="price-line"><strong class="price num">228,000円</strong><span class="stock available">在庫あり</span></div>
+    <button class="quiet compare-toggle" type="button" data-select-compare="raku" aria-pressed="false" aria-label="ラク VC-08 を比較に選ぶ" data-js hidden>比較に選ぶ</button>
+  </article><article class="product-card" data-product-card="kiri">
+    <a class="product-link" href="product-kiri.html">
+      <div class="product-plate">
+        <img src="assets/kiri.webp" alt="金色のアルトサックス" width="624" height="630" loading="lazy">
+        
+      </div>
+      <div class="product-name"><h3>キリ S-04</h3><span class="detail-cue">詳細を見る</span></div>
+    </a>
+    <p class="meta product-kind">アルトサックス</p>
+    <div class="price-line"><strong class="price num">138,000円</strong><span class="stock waiting">入荷待ち</span></div>
+    <button class="quiet compare-toggle" type="button" data-select-compare="kiri" aria-pressed="false" aria-label="キリ S-04 を比較に選ぶ" data-js hidden>比較に選ぶ</button>
+  </article><article class="product-card" data-product-card="nagi">
+    <a class="product-link" href="product-nagi.html">
+      <div class="product-plate">
+        <img src="assets/nagi.webp" alt="暗いえんじ色の布に置いた真鍮のトランペット" width="624" height="630" loading="lazy">
+        
+      </div>
+      <div class="product-name"><h3>ナギ T-06</h3><span class="detail-cue">詳細を見る</span></div>
+    </a>
+    <p class="meta product-kind">トランペット</p>
+    <div class="price-line"><strong class="price num">108,000円</strong><span class="stock available">在庫あり</span></div>
+    <button class="quiet compare-toggle" type="button" data-select-compare="nagi" aria-pressed="false" aria-label="ナギ T-06 を比較に選ぶ" data-js hidden>比較に選ぶ</button>
+  </article><article class="product-card" data-product-card="sora">
+    <a class="product-link" href="product-sora.html">
+      <div class="product-plate">
+        <img src="assets/sora.webp" alt="暗い青緑の布に置いた銀色の横笛" width="624" height="630" loading="lazy">
+        
+      </div>
+      <div class="product-name"><h3>ソラ FL-09</h3><span class="detail-cue">詳細を見る</span></div>
+    </a>
+    <p class="meta product-kind">フルート</p>
+    <div class="price-line"><strong class="price num">82,500円</strong><span class="stock available">在庫あり</span></div>
+    <button class="quiet compare-toggle" type="button" data-select-compare="sora" aria-pressed="false" aria-label="ソラ FL-09 を比較に選ぶ" data-js hidden>比較に選ぶ</button>
+  </article><article class="product-card" data-product-card="fuu">
+    <a class="product-link" href="product-fuu.html">
+      <div class="product-plate">
+        <img src="assets/fuu.webp" alt="吹き口のホースが付いた青緑の鍵盤ハーモニカ" width="624" height="630" loading="lazy">
+        <span class="plate-note">新製品</span>
+      </div>
+      <div class="product-name"><h3>フウ M-10</h3><span class="detail-cue">詳細を見る</span></div>
+    </a>
+    <p class="meta product-kind">鍵盤ハーモニカ</p>
+    <div class="price-line"><strong class="price num">6,600円</strong><span class="stock available">在庫あり</span></div>
+    <button class="quiet compare-toggle" type="button" data-select-compare="fuu" aria-pressed="false" aria-label="フウ M-10 を比較に選ぶ" data-js hidden>比較に選ぶ</button>
+  </article><article class="product-card" data-product-card="tsukikage">
+    <a class="product-link" href="product-tsukikage.html">
+      <div class="product-plate">
+        <img src="assets/tsukikage.webp" alt="蓋を開いた黒艶仕上げのグランドピアノ" width="624" height="630" loading="lazy">
+        <span class="plate-note">新製品</span>
+      </div>
+      <div class="product-name"><h3>ツキカゲ GP-11</h3><span class="detail-cue">詳細を見る</span></div>
+    </a>
+    <p class="meta product-kind">グランドピアノ</p>
+    <div class="price-line"><strong class="price num">2,200,000円</strong><span class="stock available">在庫あり</span></div>
+    <button class="quiet compare-toggle" type="button" data-select-compare="tsukikage" aria-pressed="false" aria-label="ツキカゲ GP-11 を比較に選ぶ" data-js hidden>比較に選ぶ</button>
+  </article><article class="product-card" data-product-card="haku">
+    <a class="product-link" href="product-haku.html">
+      <div class="product-plate">
+        <img src="assets/haku.webp" alt="スタンドに載った88鍵の黒い電子ピアノ" width="624" height="630" loading="lazy">
+        
+      </div>
+      <div class="product-name"><h3>ハク DP-12</h3><span class="detail-cue">詳細を見る</span></div>
+    </a>
+    <p class="meta product-kind">電子ピアノ</p>
+    <div class="price-line"><strong class="price num">118,000円</strong><span class="stock available">在庫あり</span></div>
+    <button class="quiet compare-toggle" type="button" data-select-compare="haku" aria-pressed="false" aria-label="ハク DP-12 を比較に選ぶ" data-js hidden>比較に選ぶ</button>
+  </article><article class="product-card" data-product-card="rin">
+    <a class="product-link" href="product-rin.html">
+      <div class="product-plate">
+        <img src="assets/rin.webp" alt="木目の赤茶色ドラムセットと真鍮色のシンバル" width="624" height="630" loading="lazy">
+        
+      </div>
+      <div class="product-name"><h3>リン D-13</h3><span class="detail-cue">詳細を見る</span></div>
+    </a>
+    <p class="meta product-kind">ドラムセット</p>
+    <div class="price-line"><strong class="price num">154,000円</strong><span class="stock available">在庫あり</span></div>
+    <button class="quiet compare-toggle" type="button" data-select-compare="rin" aria-pressed="false" aria-label="リン D-13 を比較に選ぶ" data-js hidden>比較に選ぶ</button>
+  </article><article class="product-card" data-product-card="kodo">
+    <a class="product-link" href="product-kodo.html">
+      <div class="product-plate">
+        <img src="assets/kodo.webp" alt="木目の美しいウォルナット色のカホン" width="624" height="630" loading="lazy">
+        
+      </div>
+      <div class="product-name"><h3>コドウ CJ-14</h3><span class="detail-cue">詳細を見る</span></div>
+    </a>
+    <p class="meta product-kind">カホン</p>
+    <div class="price-line"><strong class="price num">25,300円</strong><span class="stock available">在庫あり</span></div>
+    <button class="quiet compare-toggle" type="button" data-select-compare="kodo" aria-pressed="false" aria-label="コドウ CJ-14 を比較に選ぶ" data-js hidden>比較に選ぶ</button>
+  </article></div>
+        <div class="notice" id="empty-results" hidden><p>条件に一致する楽器が見つかりませんでした。</p><button type="button" class="btn secondary" data-reset-filters>絞り込みを解除</button></div>
+      </div>
+    </section>
+    <section class="section site-index"><div class="container feature-split">
+      <h2>購入を検討中の方へ</h2>
+      <ul class="link-list">
+        <li><a href="stores.html#stores"><strong>店頭で試したい</strong><span>取扱店の例と取り扱う楽器</span></a></li>
+        <li><a href="stores.html#delivery"><strong>配送を確認したい</strong><span>送料、日数、ピアノの設置配送</span></a></li>
+        <li><a href="repair.html"><strong>購入後の修理を相談したい</strong><span>対応する楽器、修理の料金と期間</span></a></li>
+      </ul>
+    </div>
+    </section></main>
+  <footer class="site-footer"><div class="container footer-grid">
+    <div>
+      <a class="footer-wordmark" href="index.html" lang="en">Not　Aka</a>
+      <p class="meta">授業用の架空サイトです。商品画像や価格、採用情報はサンプルです。</p>
+    </div>
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="instruments.html">楽器一覧</a><a href="instruments.html?new=1">新製品</a>
+      <a href="stores.html">購入方法・販売店</a><a href="repair.html">修理・メンテナンス</a>
+      <a href="company.html">会社概要</a><a href="business.html">法人窓口</a>
+      <a href="graduate.html">新卒採用</a><a href="mid-career.html">中途採用</a>
+    </nav>
+  </div></footer>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ギターからグランドピアノまで。Not　Akaの楽器、修理、会社、採用情報。">
+  <meta name="theme-color" content="#0e0c10">
+  <title>楽器の製造・販売・修理｜Not　Aka</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home-motion.css">
+  <script src="shop-data.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="home-motion.js" defer></script>
+</head>
+<body class="home-page" data-page="index.html">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html" aria-label="Not　Aka ホーム">
+        <img src="assets/mark.svg" width="31" height="31" alt=""><span class="wordmark-name" lang="en">Not　Aka</span>
+      </a>
+      <nav class="desktop-nav" aria-label="メインメニュー"><a href="instruments.html">楽器を探す</a><a href="stores.html">購入方法・販売店</a><a href="repair.html">修理</a><a href="company.html">会社概要</a><a href="careers.html">採用情報</a></nav>
+      <div class="header-actions">
+        <a class="cart-link" href="cart.html">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l1.5 12h-17L5 8Z M9 9V6a3 3 0 1 1 6 0v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          カート <span data-cart-count class="num">0</span>
+        </a>
+        <details class="mobile-menu">
+          <summary>メニュー</summary>
+          <nav aria-label="モバイルメニュー"><a href="instruments.html">楽器を探す</a><a href="stores.html">購入方法・販売店</a><a href="repair.html">修理</a><a href="company.html">会社概要</a><a href="careers.html">採用情報</a><a href="business.html">法人のお問い合わせ</a></nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero resonance-hero" aria-labelledby="title" data-sound="strings">
+      <div class="hero-stage"><picture>
+        <source srcset="assets/showroom-mobile.webp" media="(max-width: 36rem)" width="972" height="930">
+        <img src="assets/showroom.webp" alt="" width="1672" height="941" fetchpriority="high">
+      </picture></div>
+      <div class="hero-light" aria-hidden="true"></div>
+      <canvas class="resonance-field" aria-hidden="true"></canvas>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 id="title"><span class="hero-line"><span>ギターから、</span></span><br><span class="hero-line"><span>ピアノまで。</span></span></h1>
+          <p class="lead">秦野・平塚で楽器をつくり、販売から修理まで手がけています。</p>
+          <div class="actions"><a class="btn primary" href="instruments.html">楽器を探す</a><a class="btn secondary" href="instruments.html?new=1">新製品を見る</a></div>
+
+        </div>
+        <div class="resonance-controls" role="group" aria-label="ステージの演出" hidden>
+          <span class="resonance-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <div class="resonance-parts" role="group" aria-label="響きのかたち">
+            <button type="button" data-voice="strings" aria-pressed="true">ギター</button>
+            <button type="button" data-voice="air" aria-pressed="false">サックス</button>
+            <button type="button" data-voice="keys" aria-pressed="false">ピアノ</button>
+          </div>
+          <button class="resonance-toggle" type="button" aria-pressed="false" aria-label="ステージ演出を一時停止" title="ステージ演出を一時停止"><i aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </section>
+    <section class="section score-section families-section" aria-labelledby="families-title">
+      <div class="container">
+        <div class="section-head"><h2 id="families-title">楽器の種類</h2><p>楽器の種類ごとに、モデルや価格を確認できます。</p></div>
+        <ul class="family-rail">
+          <li><a class="family-link" href="instruments.html?family=guitar">
+            <img src="assets/kasane.webp" width="624" height="630" alt="" loading="lazy">
+            <div><h3>ギター・ベース</h3><p>アコースティック、クラシック、エレキ、ベース。</p></div>
+          </a></li><li><a class="family-link" href="instruments.html?family=strings">
+            <img src="assets/tsugi.webp" width="624" height="630" alt="" loading="lazy">
+            <div><h3>弦楽器</h3><p>バイオリンとチェロ。</p></div>
+          </a></li><li><a class="family-link" href="instruments.html?family=wind">
+            <img src="assets/kiri.webp" width="624" height="630" alt="" loading="lazy">
+            <div><h3>管楽器</h3><p>サックス、トランペット、フルート。</p></div>
+          </a></li><li><a class="family-link" href="instruments.html?family=keys">
+            <img src="assets/tsukikage.webp" width="624" height="630" alt="" loading="lazy">
+            <div><h3>鍵盤楽器</h3><p>グランドピアノ、電子ピアノ、鍵盤ハーモニカ。</p></div>
+          </a></li><li><a class="family-link" href="instruments.html?family=percussion">
+            <img src="assets/rin.webp" width="624" height="630" alt="" loading="lazy">
+            <div><h3>打楽器</h3><p>ドラムセットとカホン。</p></div>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="section score-section showcase" aria-labelledby="new-title">
+      <div class="container">
+        <div class="section-head"><div><h2 id="new-title">新製品</h2><p>発売日や仕様は商品詳細で確認できます。</p></div><a class="btn secondary" href="instruments.html?new=1">新製品一覧へ</a></div>
+        <div class="product-grid featured-grid"><article class="product-card" data-product-card="fuu">
+    <a class="product-link" href="product-fuu.html">
+      <div class="product-plate">
+        <img src="assets/fuu.webp" alt="吹き口のホースが付いた青緑の鍵盤ハーモニカ" width="624" height="630" loading="lazy">
+        <span class="plate-note">新製品</span>
+      </div>
+      <div class="product-name"><h3>フウ M-10</h3><span class="detail-cue">詳細を見る</span></div>
+    </a>
+    <p class="meta product-kind">鍵盤ハーモニカ</p>
+    <div class="price-line"><strong class="price num">6,600円</strong><span class="stock available">在庫あり</span></div>
+    
+  </article><article class="product-card" data-product-card="tsukikage">
+    <a class="product-link" href="product-tsukikage.html">
+      <div class="product-plate">
+        <img src="assets/tsukikage.webp" alt="蓋を開いた黒艶仕上げのグランドピアノ" width="624" height="630" loading="lazy">
+        <span class="plate-note">新製品</span>
+      </div>
+      <div class="product-name"><h3>ツキカゲ GP-11</h3><span class="detail-cue">詳細を見る</span></div>
+    </a>
+    <p class="meta product-kind">グランドピアノ</p>
+    <div class="price-line"><strong class="price num">2,200,000円</strong><span class="stock available">在庫あり</span></div>
+    
+  </article><article class="product-card" data-product-card="en">
+    <a class="product-link" href="product-en.html">
+      <div class="product-plate">
+        <img src="assets/en.webp" alt="アイボリーのピックガードを備えた深紅のエレキギター" width="624" height="630" loading="lazy">
+        <span class="plate-note">新製品</span>
+      </div>
+      <div class="product-name"><h3>エン E-02</h3><span class="detail-cue">詳細を見る</span></div>
+    </a>
+    <p class="meta product-kind">エレキギター</p>
+    <div class="price-line"><strong class="price num">112,000円</strong><span class="stock available">在庫あり</span></div>
+    
+  </article></div>
+      </div>
+    </section>
+    <section class="section score-section repair-feature" aria-labelledby="longer-title">
+      <div class="container feature-split">
+        <div class="feature-media"><img class="feature-photo" src="assets/repair.webp" alt="工房でギターを調整する手元" width="1300" height="975" loading="lazy"></div>
+        <div>
+          <h2 id="longer-title">修理・メンテナンス</h2>
+          <p class="lead">弦の交換から管楽器の調整、ピアノ調律の相談まで。</p>
+          <a class="btn primary" href="repair.html">料金・お預かり期間を見る</a>
+        </div>
+      </div>
+    </section>
+    <section class="section score-section site-index" aria-labelledby="guide-title">
+      <div class="container feature-split">
+        <div><h2 id="guide-title">会社・採用のご案内</h2></div>
+        <ul class="link-list">
+          <li><a href="company.html"><strong>会社概要</strong><span>本社、秦野工場、平塚工場の概要</span></a></li>
+          <li><a href="business.html"><strong>法人窓口</strong><span>取り扱い、卸売、修理・保守のご相談</span></a></li>
+          <li><a href="careers.html"><strong>採用情報</strong><span>新卒採用と中途採用の募集要項</span></a></li>
+        </ul>
+      </div>
+    </section></main>
+  <footer class="site-footer"><div class="container footer-grid">
+    <div>
+      <a class="footer-wordmark" href="index.html" lang="en">Not　Aka</a>
+      <p class="meta">授業用の架空サイトです。商品画像や価格、採用情報はサンプルです。</p>
+    </div>
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="instruments.html">楽器一覧</a><a href="instruments.html?new=1">新製品</a>
+      <a href="stores.html">購入方法・販売店</a><a href="repair.html">修理・メンテナンス</a>
+      <a href="company.html">会社概要</a><a href="business.html">法人窓口</a>
+      <a href="graduate.html">新卒採用</a><a href="mid-career.html">中途採用</a>
+    </nav>
+  </div></footer>
+</body>
+</html>

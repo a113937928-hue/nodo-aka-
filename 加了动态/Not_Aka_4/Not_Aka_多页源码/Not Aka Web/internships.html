@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="インターンシップのコース、開催日程、参加方法。">
+  <meta name="theme-color" content="#0e0c10">
+  <title>インターンシップ｜Not　Aka</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="shop-data.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="internship-filters.js" defer></script>
+</head>
+<body class="" data-page="internships.html">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html" aria-label="Not　Aka ホーム">
+        <img src="assets/mark.svg" width="31" height="31" alt=""><span class="wordmark-name" lang="en">Not　Aka</span>
+      </a>
+      <nav class="desktop-nav" aria-label="メインメニュー"><a href="instruments.html">楽器を探す</a><a href="stores.html">購入方法・販売店</a><a href="repair.html">修理</a><a href="company.html">会社概要</a><a href="careers.html" aria-current="location">採用情報</a></nav>
+      <div class="header-actions">
+        <a class="cart-link" href="cart.html">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l1.5 12h-17L5 8Z M9 9V6a3 3 0 1 1 6 0v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          カート <span data-cart-count class="num">0</span>
+        </a>
+        <details class="mobile-menu">
+          <summary>メニュー</summary>
+          <nav aria-label="モバイルメニュー"><a href="instruments.html">楽器を探す</a><a href="stores.html">購入方法・販売店</a><a href="repair.html">修理</a><a href="company.html">会社概要</a><a href="careers.html" aria-current="location">採用情報</a><a href="business.html">法人のお問い合わせ</a></nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="route-head route-enter">
+    <div class="container">
+      <nav class="bread" aria-label="現在の位置"><ol>
+    <li><a href="index.html">ホーム</a></li>
+    <li><a href="careers.html">採用情報</a></li><li aria-current="page">インターンシップ</li>
+  </ol></nav>
+      <div class="route-head-copy">
+        <h1>インターンシップ</h1>
+        <p class="lead">体験できる仕事、開催期間、日数からコースを選べます。</p>
+        
+      </div>
+    </div>
+  </header>
+    <section class="section course-list" aria-labelledby="courses-title"><div class="container">
+      <div class="section-head"><h2 id="courses-title">開催コース</h2><p>対象は大学・大学院・専門学校などに在学中の方です。</p></div>
+      <form class="course-filters filter-fields" id="internship-filters" aria-label="開催コースの絞り込み" hidden>
+        <label><span>開催月</span><select name="month"><option value="">すべて</option>
+          <option value="1">1月</option><option value="11">11月</option><option value="12">12月</option>
+        </select></label>
+        <label><span>日数</span><select name="duration"><option value="">すべて</option><option value="day">1日</option><option value="short">2〜4日</option><option value="week">5日以上</option></select></label>
+        <label><span>体験形式</span><select name="format"><option value="">すべて</option>
+          <option>実務体験</option><option>見学・実習</option><option>グループ演習</option>
+        </select></label>
+        <button class="quiet" type="reset">絞り込みを解除</button>
+      </form>
+      <p class="course-results meta" id="internship-count" role="status">6件のコース</p>
+      <div class="career-choices recruitment-grid internship-grid">
+        <div data-internship-course="web-ui" data-month="12" data-duration="week" data-format="実務体験">
+          <h3>Web・UIの実務体験</h3>
+          <p>社員と一緒に楽器サイトを評価し、商品検索や比較画面の改善案を考えます。</p>
+          <dl class="facts "><div><dt>開催期間</dt><dd><time datetime="2026-12-21">2026年12月21日</time>〜<time datetime="2026-12-25">25日</time></dd></div><div><dt>日数</dt><dd>5日間</dd></div><div><dt>体験形式</dt><dd>実務体験</dd></div><div><dt>会場</dt><dd>秦野工場（神奈川県秦野市）</dd></div></dl>
+          <a class="btn secondary" href="internship-web-ui.html" aria-label="Web・UIの実務体験の内容・日程を見る">内容・日程を見る</a>
+        </div><div data-internship-course="craft" data-month="12" data-duration="day" data-format="見学・実習">
+          <h3>楽器製造・調整の仕事体験</h3>
+          <p>製造ラインを見学し、スタッフとともに楽器の点検や調整を体験します。</p>
+          <dl class="facts "><div><dt>開催期間</dt><dd><time datetime="2026-12-22">2026年12月22日</time></dd></div><div><dt>日数</dt><dd>1日</dd></div><div><dt>体験形式</dt><dd>見学・実習</dd></div><div><dt>会場</dt><dd>秦野工場（神奈川県秦野市）</dd></div></dl>
+          <a class="btn secondary" href="internship-craft.html" aria-label="楽器製造・調整の仕事体験の内容・日程を見る">内容・日程を見る</a>
+        </div><div data-internship-course="planning" data-month="1" data-duration="week" data-format="グループ演習">
+          <h3>楽器の商品企画</h3>
+          <p>練習用の課題をもとに、楽器のアイデアをチームで企画します。</p>
+          <dl class="facts "><div><dt>開催期間</dt><dd><time datetime="2027-01-18">2027年1月18日</time>〜<time datetime="2027-01-22">22日</time></dd></div><div><dt>日数</dt><dd>5日間</dd></div><div><dt>体験形式</dt><dd>グループ演習</dd></div><div><dt>会場</dt><dd>平塚工場（神奈川県平塚市）</dd></div></dl>
+          <a class="btn secondary" href="internship-planning.html" aria-label="楽器の商品企画の内容・日程を見る">内容・日程を見る</a>
+        </div><div data-internship-course="ec-content" data-month="12" data-duration="short" data-format="実務体験">
+          <h3>EC商品ページ制作</h3>
+          <p>撮影と商品説明を担当する社員と、楽器の商品ページの下書きを作ります。</p>
+          <dl class="facts "><div><dt>開催期間</dt><dd><time datetime="2026-12-16">2026年12月16日</time>〜<time datetime="2026-12-18">18日</time></dd></div><div><dt>日数</dt><dd>3日間</dd></div><div><dt>体験形式</dt><dd>実務体験</dd></div><div><dt>会場</dt><dd>秦野工場（神奈川県秦野市）</dd></div></dl>
+          <a class="btn secondary" href="internship-ec-content.html" aria-label="EC商品ページ制作の内容・日程を見る">内容・日程を見る</a>
+        </div><div data-internship-course="quality" data-month="1" data-duration="week" data-format="実務体験">
+          <h3>音と品質検査の実務体験</h3>
+          <p>品質評価スタッフと音や動作を確認し、検査結果の違いを記録します。</p>
+          <dl class="facts "><div><dt>開催期間</dt><dd><time datetime="2027-01-25">2027年1月25日</time>〜<time datetime="2027-01-29">29日</time></dd></div><div><dt>日数</dt><dd>5日間</dd></div><div><dt>体験形式</dt><dd>実務体験</dd></div><div><dt>会場</dt><dd>平塚工場（神奈川県平塚市）</dd></div></dl>
+          <a class="btn secondary" href="internship-quality.html" aria-label="音と品質検査の実務体験の内容・日程を見る">内容・日程を見る</a>
+        </div><div data-internship-course="showroom" data-month="11" data-duration="short" data-format="実務体験">
+          <h3>ショールーム接客の実務体験</h3>
+          <p>鍵盤楽器の試奏案内に同席し、用途に合う機種を提案する流れを学びます。</p>
+          <dl class="facts "><div><dt>開催期間</dt><dd><time datetime="2027-11-18">2027年11月18日</time>〜<time datetime="2027-11-19">19日</time></dd></div><div><dt>日数</dt><dd>2日間</dd></div><div><dt>体験形式</dt><dd>実務体験</dd></div><div><dt>会場</dt><dd>鍵盤楽器ショールーム（神奈川県平塚市）</dd></div></dl>
+          <a class="btn secondary" href="internship-showroom.html" aria-label="ショールーム接客の実務体験の内容・日程を見る">内容・日程を見る</a>
+        </div>
+      </div>
+      <p class="notice" id="internship-empty" hidden>条件に合うコースが見つかりません。開催月・日数・体験形式のいずれかを変更してください。</p>
+      <p class="meta recruitment-note">コースと日程は授業用の設定です。</p>
+    </div></section>
+    <section class="section showcase"><div class="container feature-split">
+      <h2>参加前によくある質問</h2>
+      <div class="recruit-questions"><details><summary>楽器を演奏したことがなくても参加できますか？</summary><p>参加できます。演奏経験は参加条件に含まれていません。専攻を問わず、大学・大学院・専門学校などに在学中の方が対象です。</p></details><details><summary>持ち物や準備することはどこにありますか？</summary><p>コースの詳細にある「参加前の準備」で、事前課題や持ち物を確認できます。</p></details><details><summary>エントリーの内容はどこで確認できますか？</summary><p>フォームの確認画面にコース、開催期間、テスト用の応募者名、学年が表示されます。確定前に入力画面へ戻って修正できます。</p></details></div>
+    </div></section></main>
+  <footer class="site-footer"><div class="container footer-grid">
+    <div>
+      <a class="footer-wordmark" href="index.html" lang="en">Not　Aka</a>
+      <p class="meta">授業用の架空サイトです。商品画像や価格、採用情報はサンプルです。</p>
+    </div>
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="instruments.html">楽器一覧</a><a href="instruments.html?new=1">新製品</a>
+      <a href="stores.html">購入方法・販売店</a><a href="repair.html">修理・メンテナンス</a>
+      <a href="company.html">会社概要</a><a href="business.html">法人窓口</a>
+      <a href="graduate.html">新卒採用</a><a href="mid-career.html">中途採用</a>
+    </nav>
+  </div></footer>
+</body>
+</html>
