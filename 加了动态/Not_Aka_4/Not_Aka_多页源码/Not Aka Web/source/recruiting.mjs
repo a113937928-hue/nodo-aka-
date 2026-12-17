@@ -93,7 +93,7 @@ const sevenDayProgram = {
 export const internshipCourses = [
   {
     id: "web-ui", name: "Web・UIの実務体験", format: "実務体験", location: workplaces.hadano,
-    start: "2026-12-21", end: "2026-12-27", ...sevenDayProgram,
+    start: "2027-02-01", end: "2027-02-07", ...sevenDayProgram,
     summary: "社員と一緒に楽器サイトを評価し、商品検索や比較画面の改善案を考えます。",
     preparation: "普段使うWebサイトで、商品を探すときに分かりやすい例を一つ選んでおきます。",
     belongings: "筆記用具。作業用PCは会場に用意します。",
@@ -109,7 +109,7 @@ export const internshipCourses = [
     ]
   },
   {
-    id: "craft", name: "楽器製造・調整の仕事体験", format: "見学・実習", location: workplaces.hadano,
+    id: "craft", name: "楽器製造・調整の仕事体験", format: "実務体験", location: workplaces.hadano,
     start: "2026-12-14", end: "2026-12-20", ...sevenDayProgram,
     summary: "製造ラインを見学し、スタッフとともに楽器の点検や調整を体験します。",
     preparation: "身近な楽器を一つ思い浮かべ、部品や音について知りたいことを考えます。",
@@ -144,7 +144,7 @@ export const internshipCourses = [
   },
   {
     id: "ec-content", name: "EC商品ページ制作", format: "実務体験", location: workplaces.hadano,
-    start: "2026-12-16", end: "2026-12-18", days: 3, time: "10:00〜16:00",
+    start: "2027-02-15", end: "2027-02-17", days: 3, time: "10:00〜16:00",
     summary: "撮影と商品説明を担当する社員と、楽器の商品ページの下書きを作ります。",
     preparation: "気になる楽器の商品ページを一つ選び、購入前に知りたい情報をメモします。",
     belongings: "筆記用具。撮影機材と編集用PCは会場に用意します。",
@@ -170,7 +170,7 @@ export const internshipCourses = [
   },
   {
     id: "showroom", name: "ショールーム接客の実務体験", format: "実務体験", location: workplaces.showroom,
-    start: "2027-11-18", end: "2027-11-19", days: 2, time: "10:00〜16:00",
+    start: "2027-03-18", end: "2027-03-19", days: 2, time: "10:00〜16:00",
     summary: "鍵盤楽器の試奏案内に同席し、用途に合う機種を提案する流れを学びます。",
     preparation: "電子ピアノを選ぶときに質問したい内容を二つ考えます。",
     belongings: "筆記用具、動きやすい服装。",
